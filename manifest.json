@@ -1,1 +1,16 @@
-{" name\:\LA by Night — Kindred Codex\,\short_name\:\Kindred Codex\,\start_url\:\index.html\,\display\:\standalone\,\background_color\:\#0a0a0e\,\theme_color\:\#0a0a0e\}
+{
+  "id": "./",
+  "name": "LA by Night — Kindred Codex",
+  "short_name": "Kindred Codex",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0a0a0e",
+  "theme_color": "#0a0a0e",
+  "icons": [
+    {
+      "src": "vendor/favicon.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    }
+  ]
+}

@@ -13,11 +13,11 @@ window.DOWNTIME_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzovjUzIa
       clan: 'Brujah',
       generation: '8th',
       type: 'Kindred',
-      blood_pool: '12/15',
-      willpower: '3/5',
+      blood_pool: '10/15',
+      willpower: '4/5',
       health: 'Full / Uninjured',
       is_injured: false,
-      notes: 'Blood Bound to Rachel Teller (Rating 2). Retainer: Rachel Teller (App 5 racer groupie). Contacts: David Martinez (Latin Kings). Primary Haven: Church of the New Dawn (West Covina).'
+      notes: 'Retainer: Rachel Teller (Bound to Liam, Rating 3). Contacts: David Martinez (Latin Kings). Primary Haven: Church of the New Dawn (West Covina).'
     },
     'frederic_king': {
       id: 'frederic_king',
@@ -26,7 +26,7 @@ window.DOWNTIME_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzovjUzIa
       clan: 'Malkavian',
       generation: '12th',
       type: 'Kindred',
-      blood_pool: '10/11',
+      blood_pool: '7/11',
       willpower: '6/7',
       health: 'Full / Uninjured',
       is_injured: false,
@@ -39,8 +39,8 @@ window.DOWNTIME_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzovjUzIa
       clan: 'Ventrue',
       generation: '9th',
       type: 'Kindred',
-      blood_pool: '11/14',
-      willpower: '5/6',
+      blood_pool: '12/14',
+      willpower: '6/6',
       health: 'Full / Uninjured',
       is_injured: false,
       notes: 'Palate Restriction: Only feeds from high-net-worth corporate executives and financiers. Retainer: Personal executive assistant. Primary Haven: Church of the New Dawn (West Covina).'
@@ -52,11 +52,11 @@ window.DOWNTIME_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzovjUzIa
       clan: 'Toreador',
       generation: '13th',
       type: 'Kindred',
-      blood_pool: '8/10',
-      willpower: '5/7',
-      health: 'Incapacitated (5 Aggravated Health Levels)',
-      is_injured: true,
-      notes: 'Healing 5 Aggravated levels requires 25 BP total + 1 day of rest per level unless spending 1 WP + 5 BP/level under the house rule. Chris Partlow has 1 Lethal wound remaining.'
+      blood_pool: '6/10',
+      willpower: '6/7',
+      health: 'Full / Uninjured',
+      is_injured: false,
+      notes: 'Retainer: Chris Partlow (full Thrall devotion). Primary Haven: Church of the New Dawn (West Covina).'
     },
     'katrine_sterling': {
       id: 'katrine_sterling',
@@ -124,9 +124,9 @@ window.DOWNTIME_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzovjUzIa
       domitor: 'Elliot "Shane" Mercer',
       blood_pool: '1/1',
       willpower: '6/6',
-      health: 'Wounded (1 Lethal wound remaining)',
-      is_injured: true,
-      notes: 'Domitor: Elliot "Shane" Mercer. Retired soldier recovering from 1 Lethal wound. Ghoul rules: No hunting; 1 Primary Goal per day.'
+      health: 'Full / Uninjured',
+      is_injured: false,
+      notes: 'Domitor: Elliot "Shane" Mercer. Bound at Step 3 (full Thrall devotion); previous gunshot/blast wounds fully healed. Ghoul rules: No hunting; 1 Primary Goal per day.'
     }
   };
 
@@ -248,10 +248,10 @@ window.DOWNTIME_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzovjUzIa
     var bp = pc.blood_pool || meta.blood_pool || (isGhoul ? '1/1' : '10/10');
     var wp = pc.willpower || meta.willpower || '5/5';
     var health = pc.health || meta.health || 'Full / Uninjured';
-    var isInjured = (health.toLowerCase().indexOf('injured') !== -1) || 
-                    (health.toLowerCase().indexOf('incapacitated') !== -1) || 
-                    (health.toLowerCase().indexOf('wounded') !== -1) || 
-                    Boolean(meta.is_injured);
+    var healthLower = String(health || '').toLowerCase();
+    var isHealthy = (healthLower.indexOf('uninjured') !== -1 || healthLower === 'full' || healthLower === 'healthy');
+    var hasWoundWord = (!isHealthy && /\b(injured|incapacitated|wounded|crippled|mauled|torpor)\b/.test(healthLower));
+    var isInjured = hasWoundWord || (Boolean(meta.is_injured) && !pc.health);
 
     return {
       id: charKey,

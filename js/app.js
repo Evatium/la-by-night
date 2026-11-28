@@ -1328,6 +1328,9 @@ function renderRules() {
       subnavHtml += '</div>';
     } else if (filter === 'glossary') {
       subnavHtml += '<div class="rules-subnav-bar">';
+      var hasCampaignEntries = ((state.data && state.data.glossary && state.data.glossary.entries) || []).some(function(e) {
+        return e.section && e.section.indexOf('LA Campaign') !== -1;
+      });
       var sections = [
         { key: 'all', label: 'All Topics' },
         { key: 'Combination Disciplines', label: 'Combination Disciplines' },
@@ -1337,9 +1340,13 @@ function renderRules() {
         { key: 'Old Form', label: 'Old Form' },
         { key: 'Anarch Free State & Los Angeles Terms', label: 'Anarch Terms' },
         { key: 'Sabbat & The Sword of Caine', label: 'Sabbat Terms' },
-        { key: 'Occult, Sorcery & Rituals', label: 'Occult & Sorcery' },
-        { key: 'LA Campaign', label: 'LA Chronicle Lore' }
+        { key: 'Occult, Sorcery & Rituals', label: 'Occult & Sorcery' }
       ];
+      if (hasCampaignEntries) {
+        sections.push({ key: 'LA Campaign', label: 'LA Chronicle Lore' });
+      } else if (state.glossarySection === 'LA Campaign') {
+        state.glossarySection = 'all';
+      }
       sections.forEach(function(s) {
         var isActive = (state.glossarySection === s.key);
         subnavHtml += '<button type="button" class="subnav-pill ' + (isActive ? 'active' : '') + '" onclick="setGlossarySection(\'' + s.key + '\')">' + escapeHtml(s.label) + '</button>';
@@ -2024,8 +2031,9 @@ function renderPlayerCharacters() {
     }
 
     var portraitSrc = pc.portrait || DEFAULT_PORTRAIT;
+    var xpText = (pc.xp !== undefined && pc.xp !== null && pc.xp !== '') ? String(pc.xp) : '0';
 
-    html += '<div class="pc-compact-card has-thumb" onclick="openPcSheet(' + realIdx + ')" role="button" tabindex="0">';
+    html += '<div class="pc-compact-card has-thumb" onclick="openPcSheet(' + realIdx + ')" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();openPcSheet(' + realIdx + ');}" role="button" tabindex="0">';
     html += '  <div class="pc-card-layout">';
     html += '    <div class="pc-card-portrait-wrap">';
     html += '      <img class="pc-card-thumb" src="' + portraitSrc + '" alt="' + escapeHtml(pc.name) + '" loading="lazy">';
@@ -2043,6 +2051,7 @@ function renderPlayerCharacters() {
     if (!isGhoul && !isMortal && pc.generation) {
       html += '          <span class="badge" style="background:rgba(212,175,55,0.15);color:var(--gold);">' + escapeHtml(pc.generation) + '</span>';
     }
+    html += '          <span class="badge" style="border-color:rgba(212,175,55,0.45);color:var(--gold);background:rgba(212,175,55,0.08);">XP: ' + escapeHtml(xpText) + '</span>';
     html += '        </div>';
     html += '      </div>';
     html += '      <div class="pc-compact-meta">';
@@ -2059,7 +2068,7 @@ function renderPlayerCharacters() {
     }
     html += '      </div>';
     html += '      <div class="pc-compact-footer">';
-    html += '        <button type="button" class="btn-view-sheet-pill">View Character Sheet &rarr;</button>';
+    html += '        <span class="btn-view-sheet-pill">View Character Sheet &rarr;</span>';
     html += '      </div>';
     html += '    </div>';
     html += '  </div>';
