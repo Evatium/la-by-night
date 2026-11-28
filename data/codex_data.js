@@ -615,6 +615,24 @@ window.CODEX_DATA = {
       ]
     },
     {
+      "id": 123,
+      "name": "Princess Donna Delore",
+      "aliases": "Princess Donna · Ink & Veil Priestess",
+      "concept": "Sensual, sadomasochistic Toreador Antitribu pack priestess and psychological torturer — Matriarch of Ink & Veil.",
+      "faction": "Sabbat",
+      "clan": "Toreador Antitribu",
+      "portrait": "portraits/npc_123.webp",
+      "tropes": [
+        "The Dominatrix",
+        "The Torture Artist",
+        "The Possessive Sire"
+      ],
+      "functions": [
+        "Sire of PC Elliot 'Shane' Mercer.",
+        "Sabbat defector packmate bound to Clayton, Philip, and Keith via the Vaulderie."
+      ]
+    },
+    {
       "id": 9,
       "name": "Rebecca Taverley",
       "aliases": "Signal Runner · Anarch Comms Chief",
@@ -1016,8 +1034,8 @@ window.CODEX_DATA = {
       "xp": "24",
       "portrait": "portraits/pc_Frederic_King.webp",
       "humanity": "9",
-      "willpower": "6/7",
-      "blood_pool": "7/11",
+      "willpower": "5/7",
+      "blood_pool": "6/11",
       "blood_per_turn": "1",
       "health": "Full / Uninjured",
       "virtues": {
@@ -1283,7 +1301,7 @@ window.CODEX_DATA = {
       "portrait": "portraits/pc_Elliot__Shane__Mercer.webp",
       "humanity": "7",
       "willpower": "6/7",
-      "blood_pool": "6/10",
+      "blood_pool": "5/10",
       "blood_per_turn": "1",
       "health": "Full / Uninjured",
       "virtues": {
