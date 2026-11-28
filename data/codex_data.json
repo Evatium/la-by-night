@@ -881,11 +881,11 @@
       "demeanor": "Survivor",
       "player": "",
       "type": "Vampire",
-      "xp": "18",
+      "xp": "14",
       "portrait": "portraits/pc_Liam__LJ__Johnson.webp",
       "humanity": "5",
       "willpower": "4/5",
-      "blood_pool": "10/15",
+      "blood_pool": "12/15",
       "blood_per_turn": "3",
       "health": "Full / Uninjured",
       "virtues": {
@@ -912,7 +912,7 @@
       },
       "abilities": {
         "talents": {
-          "Alertness": "2",
+          "Alertness": "3",
           "Athletics": "3",
           "Awareness": "1",
           "Brawl": "4",
@@ -1035,7 +1035,7 @@
       "portrait": "portraits/pc_Frederic_King.webp",
       "humanity": "9",
       "willpower": "5/7",
-      "blood_pool": "6/11",
+      "blood_pool": "10/11",
       "blood_per_turn": "1",
       "health": "Full / Uninjured",
       "virtues": {
@@ -1173,7 +1173,7 @@
       "portrait": "portraits/pc_Isabel_Turner.webp",
       "humanity": "6",
       "willpower": "6/6",
-      "blood_pool": "12/14",
+      "blood_pool": "10/14",
       "blood_per_turn": "2",
       "health": "Full / Uninjured",
       "virtues": {
@@ -1297,11 +1297,11 @@
       "demeanor": "Conformist",
       "player": "",
       "type": "Vampire",
-      "xp": "4",
+      "xp": "0",
       "portrait": "portraits/pc_Elliot__Shane__Mercer.webp",
       "humanity": "7",
       "willpower": "6/7",
-      "blood_pool": "5/10",
+      "blood_pool": "8/10",
       "blood_per_turn": "1",
       "health": "Full / Uninjured",
       "virtues": {
@@ -1334,7 +1334,7 @@
           "Brawl": "0",
           "Empathy": "4",
           "Expression": "0",
-          "Intimidation": "2",
+          "Intimidation": "3",
           "Leadership": "3",
           "Streetwise": "3",
           "Subterfuge": "4"

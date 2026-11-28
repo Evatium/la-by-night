@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/codex.css?v=2.0.6">
+  <link rel="stylesheet" href="css/codex.css?v=20261129022511">
 </head>
 <body>
 
@@ -186,10 +186,13 @@
     <!-- KINDRED PANEL -->
     <section id="view-kindred" class="view-panel">
       <div class="filter-bar" id="npc-filter-bar">
-        <button type="button" class="filter-pill active" onclick="setNpcFilter('all', this)">All Sects</button>
-        <button type="button" class="filter-pill" onclick="setNpcFilter('camarilla', this)">Camarilla</button>
-        <button type="button" class="filter-pill" onclick="setNpcFilter('anarch', this)">Anarch</button>
-        <button type="button" class="filter-pill" onclick="setNpcFilter('independent', this)">Independent</button>
+        <button type="button" class="filter-pill active" aria-pressed="true" onclick="setNpcFilter('all', this)">All Sects</button>
+        <button type="button" class="filter-pill" aria-pressed="false" onclick="setNpcFilter('camarilla', this)">Camarilla</button>
+        <button type="button" class="filter-pill" aria-pressed="false" onclick="setNpcFilter('anarch', this)">Anarch</button>
+        <button type="button" class="filter-pill" aria-pressed="false" onclick="setNpcFilter('independent', this)">Independent</button>
+        <button type="button" class="filter-pill" aria-pressed="false" onclick="setNpcFilter('sabbat', this)">Sabbat</button>
+        <button type="button" class="filter-pill" aria-pressed="false" onclick="setNpcFilter('autarkis', this)">Autarkis</button>
+        <button type="button" class="filter-pill" aria-pressed="false" onclick="setNpcFilter('hunter', this)">Hunter</button>
       </div>
       <div class="npc-grid" id="npc-grid">
         <!-- Rendered via app.js -->
@@ -460,9 +463,9 @@
 
 
   <!-- DATA & SCRIPTS -->
-  <script src="data/codex_data.js?v=2.0.6"></script>
+  <script src="data/codex_data.js?v=20261129022511"></script>
   <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCAezAx1FCYFvPiYkzZcDIgI9glvCr8_TY&libraries=places,geometry,marker&v=weekly"></script>
-  <script src="js/app.js?v=2.0.6"></script>
-  <script src="js/downtime.js?v=2.0.6"></script>
+  <script src="js/app.js?v=20261129022511"></script>
+  <script src="js/downtime.js?v=20261129022511"></script>
 </body>
 </html>

@@ -41,12 +41,33 @@ document.addEventListener('DOMContentLoaded', function() {
   initApp();
 });
 
+function renderAllCodexViews() {
+  renderKindred();
+  renderPlayerCharacters();
+  renderRules();
+  renderArmory();
+  renderSessions();
+}
+
 function initApp() {
   if (window.CODEX_DATA) {
     state.data = window.CODEX_DATA;
     setupUI();
+    // Refresh from fresh JSON when served over HTTP(S) so cached script versions stay current
+    if (window.location && window.location.protocol && window.location.protocol.indexOf('http') === 0 && typeof fetch === 'function') {
+      var prevSig = JSON.stringify(state.data);
+      fetch('data/codex_data.json?t=' + Date.now(), { cache: 'no-store' })
+        .then(function(r) { return r.ok ? r.json() : null; })
+        .then(function(freshData) {
+          if (freshData && JSON.stringify(freshData) !== prevSig) {
+            state.data = freshData;
+            renderAllCodexViews();
+          }
+        })
+        .catch(function() {});
+    }
   } else {
-    fetch('data/codex_data.json')
+    fetch('data/codex_data.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function(r) { return r.json(); })
       .then(function(data) {
         state.data = data;
@@ -62,11 +83,7 @@ function initApp() {
 
 function setupUI() {
   setupNavigation();
-  renderKindred();
-  renderPlayerCharacters();
-  renderRules();
-  renderArmory();
-  renderSessions();
+  renderAllCodexViews();
   initGlobalSearch();
   
   var hash = window.location.hash.replace('#', '') || 'pcs';
@@ -161,7 +178,7 @@ function renderKindred() {
   var html = '';
   filtered.forEach(function(npc) {
     var portraitSrc = npc.portrait || DEFAULT_PORTRAIT;
-    var factionClass = 'badge-faction-' + (npc.faction || 'independent').toLowerCase();
+    var factionClass = 'badge-faction-' + (npc.faction || 'independent').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
     html += '<div class="npc-card" onclick="openDossier(' + npc.id + ')">';
     html += '  <div class="npc-card-img-wrap">';
@@ -188,8 +205,12 @@ function setNpcFilter(faction, btn) {
   state.npcFilter = faction;
   document.querySelectorAll('#npc-filter-bar .filter-pill').forEach(function(p) {
     p.classList.remove('active');
+    p.setAttribute('aria-pressed', 'false');
   });
-  if (btn) btn.classList.add('active');
+  if (btn) {
+    btn.classList.add('active');
+    btn.setAttribute('aria-pressed', 'true');
+  }
   renderKindred();
 }
 
@@ -201,7 +222,7 @@ function openDossier(npcId) {
   var modal = document.getElementById('dossier-modal');
   var content = document.getElementById('dossier-content');
   var portraitSrc = npc.portrait || DEFAULT_PORTRAIT;
-  var factionClass = 'badge-faction-' + (npc.faction || 'independent').toLowerCase();
+  var factionClass = 'badge-faction-' + (npc.faction || 'independent').toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
   var h = '';
   h += '<div class="dossier-hero">';

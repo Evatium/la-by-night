@@ -298,6 +298,10 @@ body {
 .badge-faction-camarilla { background: rgba(59, 130, 246, 0.2); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.4); }
 .badge-faction-anarch { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.4); }
 .badge-faction-independent { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+.badge-faction-sabbat { background: rgba(192, 38, 211, 0.2); color: #f0abfc; border: 1px solid rgba(192, 38, 211, 0.45); }
+.badge-faction-autarkis { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.45); }
+.badge-faction-hunter { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.45); }
+.badge-faction-thin-blood { background: rgba(148, 163, 184, 0.18); color: #cbd5e1; border: 1px solid rgba(148, 163, 184, 0.4); }
 .badge-clan { background: var(--bg-surface); color: var(--text-muted); border: 1px solid var(--border-subtle); }
 
 .npc-card-concept {
