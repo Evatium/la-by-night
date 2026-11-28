@@ -163,6 +163,23 @@
       ]
     },
     {
+      "id": 139,
+      "name": "Cedric",
+      "aliases": "Viper Room Manager · Santa Monica Fixer",
+      "concept": "Guarded mortal nightclub manager of The Viper Room in Santa Monica; keeps the books spotless, quietly exhales that Donna Delore left LA, and courts Turner Media IP/marketing backing.",
+      "faction": "Independent",
+      "clan": "Mortal",
+      "portrait": "",
+      "tropes": [
+        "The Invisible Hand Behind the Bar",
+        "Nervous Keeper of VIP Secrets"
+      ],
+      "functions": [
+        "Mortal manager gatekeeping the contact trail between Santa Monica's Viper Room and Donna Delore's Rouge Lounge in Grover Beach.",
+        "Business liaison attempting to pitch Turner Media IP/marketing sponsorship to Isabel Turner."
+      ]
+    },
+    {
       "id": 138,
       "name": "David Martinez",
       "aliases": "LJ's Latin Kings Contact · Auto Smuggling Liaison",
@@ -732,6 +749,26 @@
         "The hidden sovereign of the Camarilla in LA, manipulating court policy from the shadows.",
         "The secret patron of Sheriff Tsuoranoannddy and Deputy Laleh, creating a split loyalty within the Tower.",
         "Vulnerable to Meredith's secret dossier regarding a catastrophic 1920s Masquerade breach."
+      ]
+    },
+    {
+      "id": 131,
+      "name": "Shelly Johnson",
+      "aliases": "Diner Manager · Burbank Neutral Ground",
+      "concept": "Tough, charming, and sharp-eyed manager of the Double Star Diner on the Burbank/NoHo border; loyal mortal ghoul and surrogate family to Norma Jennings who keeps the neutral sanctuary running with fresh cherry pie, discretion, and a loaded 12-gauge under the counter.",
+      "faction": "Camarilla",
+      "clan": "Mortal (Ghoul)",
+      "portrait": "portraits/npc_131.webp",
+      "tropes": [
+        "The Tough Diner Hostess",
+        "Keeper of the Neutral Sanctuary",
+        "Warm Smile and a 12-Gauge",
+        "The Loyal Ghoul"
+      ],
+      "functions": [
+        "Floor manager of the Double Star Diner; greets Kindred regulars, enforces neutral zone courtesy, and serves legendary coffee and pie.",
+        "Norma Jennings's eyes and ears on the mortal street level; catches rumors and underworld gossip before they reach court.",
+        "A warm, beloved safehouse contact for the PC coterie when they need discreet booth space or late-night refuge."
       ]
     },
     {
@@ -2624,7 +2661,7 @@
       "map_type": "hangout",
       "lat": 33.7725,
       "lng": -118.1995,
-      "description": "Iconic 24-hour chrome-and-vinyl diner serving legendary cherry pie and strong coffee. Operated by Norma Jennings, it functions as a neutral parley sanctuary and the operational base for Special Agent Dale Cooper's LAPD investigations.",
+      "description": "Iconic 24-hour chrome-and-vinyl diner serving legendary cherry pie and strong coffee. Operated by Norma Jennings and Shelly Johnson, it functions as a neutral parley sanctuary and the operational base for Special Agent Dale Cooper's LAPD investigations.",
       "notes": "Elysium / Neutral ground.",
       "is_pc_location": false,
       "is_haven": false,
@@ -2634,6 +2671,12 @@
           "name": "Norma Jennings",
           "is_pc": false,
           "relationship": "Proprietor & Matron"
+        },
+        {
+          "id": 131,
+          "name": "Shelly Johnson",
+          "is_pc": false,
+          "relationship": "Head Waitress & Confidante"
         },
         {
           "id": 128,
