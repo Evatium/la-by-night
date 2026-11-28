@@ -130,15 +130,15 @@ window.DOWNTIME_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbzovjUzIa
     }
   };
 
-  // 2. 7 Days Schedule (Aug 2 – Aug 8, 2026)
+  // 2. 7 Days Schedule (Aug 2 – Aug 8, 2025)
   var DOWNTIME_DAYS = [
-    { day: 1, label: 'Day 1', date: 'Sunday, Aug 2, 2026' },
-    { day: 2, label: 'Day 2', date: 'Monday, Aug 3, 2026' },
-    { day: 3, label: 'Day 3', date: 'Tuesday, Aug 4, 2026' },
-    { day: 4, label: 'Day 4', date: 'Wednesday, Aug 5, 2026' },
-    { day: 5, label: 'Day 5', date: 'Thursday, Aug 6, 2026' },
-    { day: 6, label: 'Day 6', date: 'Friday, Aug 7, 2026' },
-    { day: 7, label: 'Day 7', date: 'Saturday, Aug 8, 2026' }
+    { day: 1, label: 'Day 1', date: 'Saturday, Aug 2, 2025' },
+    { day: 2, label: 'Day 2', date: 'Sunday, Aug 3, 2025' },
+    { day: 3, label: 'Day 3', date: 'Monday, Aug 4, 2025' },
+    { day: 4, label: 'Day 4', date: 'Tuesday, Aug 5, 2025' },
+    { day: 5, label: 'Day 5', date: 'Wednesday, Aug 6, 2025' },
+    { day: 6, label: 'Day 6', date: 'Thursday, Aug 7, 2025' },
+    { day: 7, label: 'Day 7', date: 'Friday, Aug 8, 2025' }
   ];
 
   // 3. Action Categories (Kindred vs Ghoul)
