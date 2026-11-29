@@ -184,6 +184,11 @@ body {
 }
 .filter-bar::-webkit-scrollbar { display: none; }
 
+#npc-filter-bar {
+  flex-wrap: wrap;
+  overflow-x: visible;
+}
+
 .filter-pill {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
@@ -197,7 +202,8 @@ body {
   transition: all 0.2s;
 }
 
-.filter-pill.active {
+.filter-pill.active,
+#npc-filter-bar .filter-pill[aria-pressed="true"] {
   background: var(--crimson-dark);
   border-color: var(--crimson-vivid);
   color: #fff;
