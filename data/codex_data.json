@@ -320,6 +320,26 @@
       ]
     },
     {
+      "id": 31,
+      "name": "Jasper Heartwood",
+      "aliases": "The Ferryman · Subterranean Smuggler",
+      "concept": "Subterranean River Ferryman & Contraband Smuggler",
+      "faction": "Autarkis",
+      "clan": "Nosferatu",
+      "portrait": "portraits/npc_31.webp",
+      "tropes": [
+        "The Monster with a Heart",
+        "The Subterranean Guide",
+        "The Occult Hitman"
+      ],
+      "functions": [
+        "Neutral guide through LA's hidden underworld.",
+        "Knows the Ley Lines and Labyrinth hidden paths.",
+        "Rare source of Blood Sorcery outside the Tremere.",
+        "Provides faction information — for the right price."
+      ]
+    },
+    {
       "id": 8,
       "name": "Jeremy MacNeil",
       "aliases": "The Legend · Free State Founder",
@@ -881,11 +901,11 @@
       "demeanor": "Survivor",
       "player": "",
       "type": "Vampire",
-      "xp": "20",
+      "xp": "24",
       "portrait": "portraits/pc_Liam__LJ__Johnson.webp",
       "humanity": "5",
       "willpower": "4/5",
-      "blood_pool": "12/15",
+      "blood_pool": "11/15",
       "blood_per_turn": "3",
       "health": "Full / Uninjured",
       "virtues": {
@@ -1031,7 +1051,7 @@
       "demeanor": "Idealist",
       "player": "",
       "type": "Vampire",
-      "xp": "30",
+      "xp": "34",
       "portrait": "portraits/pc_Frederic_King.webp",
       "humanity": "9",
       "willpower": "5/7",
@@ -1169,11 +1189,11 @@
       "demeanor": "Child",
       "player": "",
       "type": "Vampire",
-      "xp": "54",
+      "xp": "58",
       "portrait": "portraits/pc_Isabel_Turner.webp",
       "humanity": "6",
-      "willpower": "6/6",
-      "blood_pool": "10/14",
+      "willpower": "5/6",
+      "blood_pool": "9/14",
       "blood_per_turn": "2",
       "health": "Full / Uninjured",
       "virtues": {
@@ -1283,7 +1303,9 @@
           "desc": "She is new to the city or sect and lacks established respect."
         }
       ],
-      "equipment": [],
+      "equipment": [
+        "Calypso (20m Coastal Motor Yacht — ~20-person capacity, ~95 m² deck & salon, Marina del Rey / Santa Monica coastal berth)"
+      ],
       "specialties": {}
     },
     {
@@ -1297,11 +1319,11 @@
       "demeanor": "Conformist",
       "player": "",
       "type": "Vampire",
-      "xp": "6",
+      "xp": "10",
       "portrait": "portraits/pc_Elliot__Shane__Mercer.webp",
       "humanity": "7",
       "willpower": "6/7",
-      "blood_pool": "8/10",
+      "blood_pool": "6/10",
       "blood_per_turn": "1",
       "health": "Full / Uninjured",
       "virtues": {
@@ -2261,6 +2283,12 @@
           "name": "George \"Shadowfox\" Lipton",
           "is_pc": false,
           "relationship": "Communications Overseer"
+        },
+        {
+          "id": 31,
+          "name": "Jasper Heartwood",
+          "is_pc": false,
+          "relationship": "Subterranean Hitman"
         }
       ]
     },
